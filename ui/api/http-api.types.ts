@@ -9229,7 +9229,7 @@ export interface components {
             };
             content?: never;
         };
-        /** @description With `dryRun=Authorization`, too many of the caller's self-access reviews and authorization dry runs are in flight */
+        /** @description With `dryRun=Authorization`, too many of the caller's self-access reviews and authorization dry runs are in flight on the API server replica that received it */
         TooManyInFlight: {
             headers: {
                 "Retry-After": components["headers"]["RetryAfter"];
@@ -9250,7 +9250,7 @@ export interface components {
          *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
          *     Reads the checks need, such as the stored object an update changes, are made as usual.
          *     A write that would be authorized is answered `204` with no body.
-         *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+         *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
          *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
          *
          *     The two values can't be combined.
@@ -9456,7 +9456,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -9502,7 +9502,7 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
-            /** @description Too many of the caller's review requests and authorization dry runs are in flight */
+            /** @description Too many of the caller's review requests and authorization dry runs are in flight on the API server replica that received it */
             429: {
                 headers: {
                     "Retry-After": components["headers"]["RetryAfter"];
@@ -10000,7 +10000,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10156,7 +10156,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10260,7 +10260,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10590,7 +10590,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10749,7 +10749,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10853,7 +10853,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -10940,7 +10940,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11329,7 +11329,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11483,7 +11483,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11604,7 +11604,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11760,7 +11760,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11829,7 +11829,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -11976,7 +11976,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12200,7 +12200,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12365,7 +12365,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12469,7 +12469,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12547,7 +12547,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12791,7 +12791,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -12947,7 +12947,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13051,7 +13051,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13259,7 +13259,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13415,7 +13415,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13536,7 +13536,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13692,7 +13692,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
@@ -13770,7 +13770,7 @@ export interface operations {
                  *     Nothing else runs: no other validation, no admission webhooks, no outbound calls and no Kubernetes writes.
                  *     Reads the checks need, such as the stored object an update changes, are made as usual.
                  *     A write that would be authorized is answered `204` with no body.
-                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it.
+                 *     These requests count against the caller's limit of requests in flight, shared with self-access reviews, and are answered `429` above it. The limit is kept by each API server replica.
                  *     To ask about a write without sending its body, or about many objects at once, use `POST /self-access-reviews`, the counterpart of Kubernetes' SelfSubjectAccessReview.
                  *
                  *     The two values can't be combined.
